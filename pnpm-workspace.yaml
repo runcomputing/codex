@@ -7,7 +7,10 @@ ignoredBuiltDependencies:
   - esbuild
 
 minimumReleaseAge: 10080
-minimumReleaseAgeExclude: []
+minimumReleaseAgeExclude:
+  # Security fix (GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh);
+  # published 2026-11-29 by the sole maintainer. Remove after 2026-12-06.
+  - cross-spawn@7.1.2
 
 blockExoticSubdeps: true
 strictDepBuilds: true
