@@ -1511,3 +1511,31 @@ async fn guardian_refresh_validates_fallback_after_merging_retained_layers() {
         crate::config_toml::AutoReviewToml::default()
     );
 }
+
+#[test]
+fn project_config_ignores_custom_status_line_command() {
+    let mut config: TomlValue = toml::from_str(
+        r#"
+[tui]
+status_line = ["custom-command", "current-dir"]
+status_line_command = ["untrusted-command", "--arg"]
+"#,
+    )
+    .expect("project config should parse");
+
+    assert_eq!(
+        sanitize_project_config(&mut config, CredentialBrokerProjectState::Unconfigured, &[],),
+        vec![
+            "tui.status_line_command".to_string(),
+            "tui.status_line".to_string(),
+        ]
+    );
+    let expected: TomlValue = toml::from_str(
+        r#"
+[tui]
+status_line = ["current-dir"]
+"#,
+    )
+    .expect("sanitized project config should parse");
+    assert_eq!(config, expected);
+}

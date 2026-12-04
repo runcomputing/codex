@@ -48,6 +48,7 @@ pub(crate) enum StatusSurfacePreviewItem {
     Profile,
     Provider,
     TaskProgress,
+    CustomCommand,
 }
 
 impl StatusSurfacePreviewItem {
@@ -88,6 +89,7 @@ impl StatusSurfacePreviewItem {
             StatusSurfacePreviewItem::Profile => "profile: <name>",
             StatusSurfacePreviewItem::Provider => "provider: <id>",
             StatusSurfacePreviewItem::TaskProgress => "Tasks 0/0",
+            StatusSurfacePreviewItem::CustomCommand => "Custom status",
         }
     }
 
@@ -128,6 +130,7 @@ impl StatusSurfacePreviewItem {
             Self::Profile,
             Self::Provider,
             Self::TaskProgress,
+            Self::CustomCommand,
         ]
         .into_iter()
     }

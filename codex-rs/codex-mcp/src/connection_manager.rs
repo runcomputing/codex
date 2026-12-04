@@ -434,6 +434,7 @@ impl McpConnectionSet {
             mcp_servers,
             submit_id,
             tx_event,
+            channel_notification_tx,
             startup_cancellation_token,
             runtime_context,
             codex_apps_tools_cache,
@@ -1025,6 +1026,7 @@ impl McpConnectionSet {
                 catalog_item_limit,
                 connection_pool,
                 publish_apps,
+                channel_notification_tx.clone(),
             );
             // A forced reconnect must also wait for the previously published helper to exit.
             if let Some(previous) = existing_ema.and_then(|set| set.servers.get(&server_key)) {

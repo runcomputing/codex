@@ -904,6 +904,8 @@ pub struct Config {
 
     /// Local choice of built-in status items or an MCP provider.
     pub tui_status_line_provider: Option<Box<StatusLineSelection>>,
+    /// Executable and argument vector for the `custom-command` TUI status-line item.
+    pub tui_status_line_command: Option<Vec<String>>,
 
     /// Whether to color status line items with colors from the active syntax theme.
     pub tui_status_line_use_colors: bool,
@@ -1378,6 +1380,14 @@ impl TokenBudgetConfig {
             return Err(std::io::Error::new(
                 std::io::ErrorKind::InvalidInput,
                 "features.token_budget.auto_compact_fallback_buffer_tokens is required when auto_compact_fallback_prompt is set",
+            ));
+        }
+        if self.auto_compact_fallback_prompt.is_none()
+            && self.auto_compact_fallback_buffer_tokens.is_some()
+        {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidInput,
+                "features.token_budget.auto_compact_fallback_prompt is required when auto_compact_fallback_buffer_tokens is set",
             ));
         }
         if self
@@ -5083,6 +5093,10 @@ impl Config {
                 .unwrap_or_default(),
             tui_status_line: cfg.tui.as_ref().and_then(|t| t.status_line.clone()),
             tui_status_line_provider: cfg.tui.as_ref().and_then(|t| t.status_line_provider.clone()),
+            tui_status_line_command: cfg
+                .tui
+                .as_ref()
+                .and_then(|t| t.status_line_command.clone()),
             tui_status_line_use_colors: cfg
                 .tui
                 .as_ref()

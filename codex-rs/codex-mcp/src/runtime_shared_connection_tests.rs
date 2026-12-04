@@ -88,6 +88,7 @@ async fn forced_refresh_replaces_pending_connection_without_interrupting_other_c
         mcp_servers: HashMap::new(),
         submit_id: "refresh".to_string(),
         tx_event: None,
+        channel_notification_tx: None,
         startup_cancellation_token: CancellationToken::new(),
         runtime_context: fixture::context(),
         codex_apps_tools_cache: ConnectorRuntimeManager::default(),

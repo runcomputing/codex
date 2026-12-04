@@ -71,6 +71,11 @@ impl StatusSurfaceSelections {
                 .status_line_items
                 .contains(&StatusLineItem::BranchChanges)
     }
+
+    fn uses_custom_command(&self) -> bool {
+        self.status_line_items
+            .contains(&StatusLineItem::CustomCommand)
+    }
 }
 
 /// Cached project-root display name keyed by the cwd used for the last lookup.
@@ -178,6 +183,8 @@ impl ChatWidget {
         } else {
             self.cancel_thread_usage_polling();
         }
+
+        self.sync_status_line_command_state(selections.uses_custom_command());
     }
 
     fn refresh_status_line_from_selections(&mut self, selections: &StatusSurfaceSelections) {
@@ -849,6 +856,7 @@ impl ChatWidget {
             }
             StatusLineItem::WorkspaceHeadline => self.status_line_workspace_headline.clone(),
             StatusLineItem::TaskProgress => self.terminal_title_task_progress(),
+            StatusLineItem::CustomCommand => self.status_line_command_output.clone(),
         }
     }
 
@@ -899,6 +907,7 @@ impl ChatWidget {
             StatusSurfacePreviewItem::Reasoning => StatusLineItem::Reasoning,
             StatusSurfacePreviewItem::Profile => StatusLineItem::Profile,
             StatusSurfacePreviewItem::Provider => StatusLineItem::Provider,
+            StatusSurfacePreviewItem::CustomCommand => StatusLineItem::CustomCommand,
         };
         self.status_line_value_for_item(status_line_item)
     }
